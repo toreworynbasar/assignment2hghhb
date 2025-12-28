@@ -1,27 +1,31 @@
-import java.util.ArrayList;
-
+import java.util.*;
+import java.util.stream.Collectors;
 public class SportsClub {
-    private String clubName;
-    private ArrayList<Athlete> athletes;
-
-    public SportsClub(String clubName) {
+    private  String clubName;
+    private List<Athlete> athletes;
+    public SportsClub(String clubName){
         this.clubName = clubName;
         this.athletes = new ArrayList<>();
     }
-
-    public String getClubName() { return clubName; }
-    public void setClubName(String clubName) { this.clubName = clubName; }
-
-    public ArrayList<Athlete> getAthletes() { return athletes; }
-
-    public void addAthlete(Athlete athlete) {
-        athletes.add(athlete);
+    public void addAthlete(Athlete athlete){
+        this.athletes.add(athlete);
     }
-
-    public void displayClubInfo() {
-        System.out.println("Club name: " + clubName);
-        for (Athlete athlete : athletes) {
-            athlete.displayInfo();
+    public void displayAllAthletes(){
+        System.out.println("Club: " + clubName);
+        for (Athlete athlete: athletes){
+            System.out.println(athlete.getDetails());
+        }
+    }
+    public void searchAthleteByName(String name) {
+        boolean found = false;
+        for (Athlete a : athletes) {
+            if (a.getName().equalsIgnoreCase(name)) {
+                System.out.println("Found: " + a.getDetails());
+                found = true;
+            }
+        }
+        if (!found) {
+            System.out.println("An athlete with this name couldn't be found.");
         }
     }
 }

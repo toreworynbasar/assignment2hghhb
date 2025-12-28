@@ -1,21 +1,27 @@
 public class Main1 {
     public static void main (String[] args) {
-        Sport football = new Sport("Football", 11);
-        Sport basketball = new Sport("Voleyball", 6);
+        Sport football = new Sport("Football", "Team sport");
+        Sport mma = new Sport("MMA", "Individual sport");
 
-        Athlete athlete1 = new Athlete("Ronaldo", 20, football);
-        Athlete athlete2 = new Athlete("Nishida", 22, basketball);
+        Athlete ProAthlete = new ProfessionalAthlete("Zeyin", 19, "Football", 1800000, "ProSportManagment" );
+        Athlete AmaAthlete = new AmateurAthlete("Nursultan", 20, "MMA", "№7 IT School");
 
         SportsClub club = new SportsClub("Furia");
-        club.addAthlete(athlete1);
-        club.addAthlete(athlete2);
 
-        club.displayClubInfo();
+        club.addAthlete(ProAthlete);
+        club.addAthlete(AmaAthlete);
 
-        if (athlete1.getAge() > athlete2.getAge()) {
-            System.out.println(athlete1.getName() + " is older than " + athlete2.getName() );
-        } else {
-            System.out.println(athlete2.getName() + " is  older than " + athlete1.getName() );
-        }
+        System.out.println("All Athletes");
+        club.displayAllAthletes();
+
+        System.out.println("Search: Zeyin");
+        club.searchAthleteByName("Zeyin");
+
+        System.out.println("Search: Nursultan");
+        club.searchAthleteByName("Nursultan");
+
+        System.out.println("Search: Daulet");
+        club.searchAthleteByName("Daulet"); // Not found
     }
 }
+

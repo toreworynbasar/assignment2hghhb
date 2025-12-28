@@ -1,24 +1,35 @@
-public class Athlete {
+import java.util.Objects;
+
+public abstract class Athlete {
     private String name;
     private int age;
-    private Sport sport;
+    private String sport;
 
-    public Athlete(String name, int age, Sport sport) {
+    public Athlete(String name, int age, String sport) {
         this.name = name;
         this.age = age;
         this.sport = sport;
     }
+    public String getName() {return name;}
+    public int getAge() {return age;}
+    public String getSport() {return sport;}
 
-    public String getName() { return name; }
-    public void setName(String name) { this.name = name; }
+    public abstract String getDetails();
 
-    public int getAge() { return age; }
-    public void setAge(int age) { this.age = age; }
-
-    public Sport getSport() { return sport; }
-    public void setSport(Sport sport) { this.sport = sport; }
-
-    public void displayInfo() {
-        System.out.println("Sports(wo)man: " + name + ", Age: " + age + ", Sport: " + sport.getName());
+    @Override
+    public String toString() {
+        return "Athlete {name=" + name + ", age=" + age + ", sport=" + sport + "}";
+    }
+    public boolean equals(Object o) {
+        if (this == o)
+            return true;
+        if (!(o instanceof Athlete))
+            return false;
+        Athlete athlete = (Athlete) o;
+        return age == athlete.age && sport.equals(athlete.sport);
+    }
+    @Override
+    public int hashCode() {
+        return name.hashCode() + age;
     }
 }

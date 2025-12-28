@@ -1,15 +1,27 @@
 public class Sport {
     private String name;
-    private int playersPerTeam;
+    private String category;
 
-    public Sport(String name, int playersPerTeam) {
+    public Sport(String name, String category) {
         this.name = name;
-        this.playersPerTeam = playersPerTeam;
+        this.category = category;
     }
 
     public String getName() { return name; }
-    public void setName(String name) { this.name = name; }
+    public String getCategory() { return category; }
 
-    public int getPlayersPerTeam() { return playersPerTeam; }
-    public void setPlayersPerTeam(int playersPerTeam) { this.playersPerTeam = playersPerTeam; }
+    public String toString() {
+        return "Sport: " + name + "Category: " + category;
     }
+    public boolean equals(Object o) {
+    if (this==o)
+        return true;
+    if (!(o instanceof Sport))
+            return false;
+        Sport sport = (Sport) o;
+        return name.equals(sport.name) && category.equals(sport.category);
+    }
+    public int hashCode(){
+        return name.hashCode() + category.hashCode();
+        }
+}
